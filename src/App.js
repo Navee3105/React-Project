@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
+
+import Loginpage from "./components/Loginpage";
+import Homepage from "./components/Homepage";
+
 
 function App() {
+  const [isLogin, setIsLogin] = useState(false);
+  const [username, setUsername] = useState("");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {isLogin ? (
+        <Homepage username={username} setIsLogin={setIsLogin} />
+      ) : (
+        <Loginpage setIsLogin={setIsLogin} setUsername={setUsername} />
+      )}
     </div>
   );
 }

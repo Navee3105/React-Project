@@ -1,38 +1,313 @@
-.App {
-  text-align: center;
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* HOME PAGE */
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.home-page {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background-color: black;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* NAVBAR */
+
+.navbar {
+  background-color: #111;
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.navbar h1 {
+  color: #e50914;
+  font-size: 40px;
+  margin-right: 40px;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.navbar li {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.navbar li:hover {
+  color: #e50914;
+}
+
+.navbar button {
+  margin-left: auto;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.navbar button:hover {
+  background-color: #b20710;
+}
+
+/* BANNER */
+
+.banner {
+  height: 450px;
+  background: linear-gradient(to right, black, darkred);
+  display: flex;
+  align-items: center;
+}
+
+.banner-content {
+  margin-left: 60px;
+}
+
+.banner-content h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.banner-content h1 {
+  font-size: 70px;
+  color: #e50914;
+  margin-bottom: 15px;
+}
+
+.banner-content p {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.banner-content button {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.banner-content button:hover {
+  background-color: #b20710;
+}
+
+/* MOVIES */
+
+.row-title {
+  margin: 25px;
+  font-size: 35px;
+}
+
+.movie-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.movie-card {
+  width: 220px;
+  background-color: #181818;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.movie-card h3 {
+  text-align: center;
+  padding: 15px;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #2b0000, #100000, #000);
+  padding: 30px;
+}
+
+.login-logo {
+  color: #e50914;
+  font-size: 50px;
+  font-weight: bold;
+}
+
+.login-box {
+  width: 500px;
+  margin: 60px auto;
+  color: white;
+}
+
+.login-box h2 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  font-size: 20px;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  height: 55px;
+  margin-bottom: 15px;
+  padding-left: 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+}
+
+.login-box button {
+  width: 100%;
+  height: 55px;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  font-size: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background-color: #b20710;
+}
+
+/* PAYMENT PAGE */
+
+.payment-page {
+  width: 40%;
+  margin: 30px auto;
+  background-color: white;
+  color: black;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.payment-page h2 {
+  text-align: center;
+  color: #e50914;
+  margin-bottom: 25px;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-form label {
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.payment-form input,
+.payment-form textarea,
+.payment-form select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid gray;
+  border-radius: 5px;
+}
+
+.payment-form textarea {
+  resize: none;
+}
+
+.payment-form button {
+  margin-top: 20px;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.payment-form button:hover {
+  background-color: #b20710;
+}
+
+/* VALIDATION */
+
+.invalid {
+  color: red;
+  font-size: 14px;
+  display: none;
+  margin-top: 5px;
+}
+
+.was-submitted input:invalid + .invalid,
+.was-submitted textarea:invalid + .invalid,
+.was-submitted select:invalid + .invalid {
+  display: block;
+}
+
+.terms {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .login-box {
+    width: 80%;
+  }
+
+  .payment-page {
+    width: 100%;
+  }
+
+  .banner-content h1 {
+    font-size: 45px;
+  }
+
+  .movie-card {
+    width: 170px;
+  }
+
+  .movie-card img {
+    height: 250px;
   }
 }
